@@ -1,6 +1,6 @@
 # @format
 
-name: Update Documentation
+name: Check Documentation
 on:
   push:
     branches:
@@ -29,10 +29,5 @@ jobs:
       - name: Update documentation
         run: npm run docs
 
-      - name: Commit changes
-        uses: EndBug/add-and-commit@v9
-        with:
-          author_name: GitHub Actions
-          author_email: actions@github.com
-          message: '📝 Generated Documentation'
-          add: './docs ./README.md'
+      - name: Report documentation drift
+        run: git status --short -- docs README.md wiki
